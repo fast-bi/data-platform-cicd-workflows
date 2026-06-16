@@ -4319,8 +4319,7 @@ spec:
                   continue
                 fi
 
-                # Check for errors, but ignore "Not found" errors that are expected during cleanup
-                if echo "$line" | grep -Ei "fail|error|forbidden|denied" > /dev/null; then
+                if echo "$line" | grep -Eiw "fail|failed|failing|failure|error|errors|forbidden|denied|unauthorized|traceback|exception|fatal|panic" > /dev/null; then
                   # Check if this error line contains "Not found" patterns
                   if echo "$line" | grep -Ei "not found|was not found|does not exist" > /dev/null; then
                     ((ignored_error_count++))
